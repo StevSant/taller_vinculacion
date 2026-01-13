@@ -15,17 +15,32 @@ Sistema de Gestion Comunitaria
 ## Ejecutar
 
 ```bash
-python main.py
+python main.py demo
 ```
+
+## Comandos Disponibles
+
+| Comando | Descripcion |
+|---------|-------------|
+| `python main.py demo` | Ejecuta demostracion completa |
+| `python main.py validar-correo <correo>` | Valida un correo ULEAM |
+| `python main.py validar-cedula <cedula>` | Valida una cedula |
+| `python main.py crear-carpetas <periodo>` | Crea carpetas del periodo |
 
 ## Estructura del Proyecto
 
 ```
 vinculacion_taller/
 |
-├── main.py                        <- Punto de entrada
+├── main.py                        <- Punto de entrada (argparse)
 |
 └── src/
+    ├── comandos/                  <- Comandos CLI
+    |   ├── demo.py
+    |   ├── validar_correo.py
+    |   ├── validar_cedula.py
+    |   └── crear_carpetas.py
+    |
     ├── excepciones/               <- Errores personalizados
     |   ├── correo_invalido.py
     |   ├── cedula_invalida.py
@@ -73,6 +88,17 @@ Crear carpetas y trabajar con archivos.
 ```python
 import os
 os.makedirs("carpeta/subcarpeta", exist_ok=True)
+```
+
+### Argparse
+
+Crear comandos para la terminal.
+
+```python
+import argparse
+parser = argparse.ArgumentParser()
+subparsers = parser.add_subparsers(dest="comando")
+subparsers.add_parser("demo")
 ```
 
 ## Creditos

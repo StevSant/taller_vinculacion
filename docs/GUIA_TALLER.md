@@ -24,6 +24,7 @@ Bien: Codigo separado en carpetas y archivos pequenos
 mi_proyecto/
 ├── main.py
 └── src/
+    ├── comandos/
     ├── excepciones/
     ├── modelos/
 ```
@@ -32,6 +33,7 @@ Comando en terminal:
 
 ```bash
 mkdir src
+mkdir src/comandos
 mkdir src/excepciones
 mkdir src/modelos
 ```
@@ -41,6 +43,12 @@ mkdir src/modelos
 Cada carpeta necesita un __init__.py para ser un "paquete" de Python.
 
 Archivo: src/__init__.py
+
+```python
+# Este archivo puede estar vacio
+```
+
+Archivo: src/comandos/__init__.py
 
 ```python
 # Este archivo puede estar vacio
@@ -302,13 +310,15 @@ class ControlAsistencia:
         self.estudiantes[codigo].agregar_horas(float(horas))
 ```
 
-## Paso 3.4: Crear el archivo principal
+## Paso 3.4: Crear los comandos CLI
 
-Archivo: main.py
+Cada comando va en su propio archivo dentro de src/comandos/.
+
+Archivo: src/comandos/demo.py
 
 ```python
 """
-Archivo principal - Ejecutar: python main.py
+Comando: demo
 """
 
 from src.registro import RegistroBeneficiarios
@@ -316,25 +326,140 @@ from src.asistencia import ControlAsistencia
 from src.utilidades import crear_carpetas
 
 
-def main():
-    print("MANABI PROGRAMA\n")
+def ejecutar():
+    print("MANABI PROGRAMA - DEMOSTRACION\n")
 
-    # 1. Registrar beneficiarios
     registro = RegistroBeneficiarios()
     registro.inscribir("1312345678", "Maria Garcia")
     print(f"Beneficiarios: {registro.total()}")
 
-    # 2. Control de horas
     control = ControlAsistencia()
     control.registrar("E001", "Bryan", "bryan@live.uleam.edu.ec")
     control.agregar_horas("E001", 20)
 
-    # 3. Crear carpetas
     crear_carpetas("2025-2")
+```
+
+Archivo: src/comandos/validar_correo.py
+
+```python
+"""
+Comando: validar-correo
+"""
+
+from src.validaciones import validar_correo
+from src.excepciones.correo_invalido import CorreoInvalidoError
+
+
+def ejecutar(correo):
+    try:
+        validar_correo(correo)
+        print(f"{correo} - Valido")
+    except CorreoInvalidoError:
+        print(f"{correo} - Invalido")
+```
+
+Archivo: src/comandos/validar_cedula.py
+
+```python
+"""
+Comando: validar-cedula
+"""
+
+from src.validaciones import validar_cedula
+from src.excepciones.cedula_invalida import CedulaInvalidaError
+
+
+def ejecutar(cedula):
+    try:
+        validar_cedula(cedula)
+        print(f"{cedula} - Valido")
+    except CedulaInvalidaError:
+        print(f"{cedula} - Invalido")
+```
+
+Archivo: src/comandos/crear_carpetas.py
+
+```python
+"""
+Comando: crear-carpetas
+"""
+
+from src.utilidades import crear_carpetas
+
+
+def ejecutar(periodo):
+    print(f"Creando carpetas para {periodo}:")
+    crear_carpetas(periodo)
+```
+
+## Paso 3.5: Crear el archivo principal con argparse
+
+Que es argparse?
+Permite crear comandos para usar el programa desde la terminal.
+
+Archivo: main.py
+
+```python
+"""
+Archivo principal - Comandos CLI con argparse
+"""
+
+import argparse
+from src.comandos import demo
+from src.comandos import validar_correo
+from src.comandos import validar_cedula
+from src.comandos import crear_carpetas
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        prog="manabi",
+        description="Sistema de Gestion Comunitaria"
+    )
+
+    subparsers = parser.add_subparsers(dest="comando")
+
+    # Comando: demo
+    subparsers.add_parser("demo")
+
+    # Comando: validar-correo
+    p_correo = subparsers.add_parser("validar-correo")
+    p_correo.add_argument("correo")
+
+    # Comando: validar-cedula
+    p_cedula = subparsers.add_parser("validar-cedula")
+    p_cedula.add_argument("cedula")
+
+    # Comando: crear-carpetas
+    p_carpetas = subparsers.add_parser("crear-carpetas")
+    p_carpetas.add_argument("periodo")
+
+    args = parser.parse_args()
+
+    if args.comando == "demo":
+        demo.ejecutar()
+    elif args.comando == "validar-correo":
+        validar_correo.ejecutar(args.correo)
+    elif args.comando == "validar-cedula":
+        validar_cedula.ejecutar(args.cedula)
+    elif args.comando == "crear-carpetas":
+        crear_carpetas.ejecutar(args.periodo)
+    else:
+        parser.print_help()
 
 
 if __name__ == "__main__":
     main()
+```
+
+Uso desde terminal:
+
+```bash
+python main.py demo
+python main.py validar-correo bryan@live.uleam.edu.ec
+python main.py validar-cedula 1312345678
+python main.py crear-carpetas 2025-2
 ```
 
 # RESUMEN
@@ -343,7 +468,7 @@ if __name__ == "__main__":
 |------|----------------|
 | 1 | Organizar codigo en carpetas (src/) |
 | 2 | Validar con regex y manejar errores con try-except |
-| 3 | Automatizar con os |
+| 3 | Automatizar con os y argparse |
 
 ## Ejercicios Propuestos
 
