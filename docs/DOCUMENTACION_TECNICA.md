@@ -11,7 +11,6 @@ Sistema de Gestion Comunitaria - Manabi Programa
 | Python | 3.10+ |
 | Dependencias | Ninguna (solo libreria estandar) |
 
-
 ## Arquitectura
 
 El proyecto sigue una arquitectura modular con separacion de responsabilidades:
@@ -27,7 +26,6 @@ src/
 └── utilidades.py    -> Capa de utilidades
 ```
 
-
 ## Modulos
 
 ### comandos/
@@ -41,7 +39,6 @@ Contiene los comandos ejecutables desde la terminal.
 | validar_cedula.py | ejecutar(cedula) | Valida cedula ecuatoriana |
 | crear_carpetas.py | ejecutar(periodo) | Crea carpetas del periodo |
 
-
 ### excepciones/
 
 Contiene las clases de error personalizadas.
@@ -52,7 +49,6 @@ Contiene las clases de error personalizadas.
 | cedula_invalida.py | CedulaInvalidaError | Cedula no tiene 10 digitos |
 | horas_invalidas.py | HorasInvalidasError | Horas fuera del rango 0-48 |
 
-
 ### modelos/
 
 Contiene las clases de datos (entidades).
@@ -61,7 +57,6 @@ Contiene las clases de datos (entidades).
 |---------|-------|-----------|
 | beneficiario.py | Beneficiario | cedula, nombre, comunidad |
 | estudiante.py | Estudiante | codigo, nombre, correo, horas |
-
 
 ### validaciones.py
 
@@ -73,7 +68,6 @@ Funciones de validacion usando expresiones regulares.
 | validar_cedula(cedula) | str | Exactamente 10 digitos numericos |
 | validar_horas(horas) | int/float | Valor entre 0 y 48 |
 
-
 ### registro.py
 
 Clase para gestionar beneficiarios.
@@ -84,7 +78,6 @@ RegistroBeneficiarios
 ├── inscribir(cedula, nombre, comunidad) -> Agrega beneficiario
 └── total()              -> Retorna cantidad de inscritos
 ```
-
 
 ### asistencia.py
 
@@ -98,7 +91,6 @@ ControlAsistencia
 └── ver_progreso(codigo) -> Muestra barra de progreso
 ```
 
-
 ### utilidades.py
 
 Funciones de automatizacion con libreria os.
@@ -108,6 +100,7 @@ Funciones de automatizacion con libreria os.
 | crear_carpetas(periodo) | str | Crea estructura de carpetas |
 
 Estructura generada:
+
 ```
 reportes/
 └── {periodo}/
@@ -115,7 +108,6 @@ reportes/
     ├── asistencia/
     └── evidencias/
 ```
-
 
 ## Expresiones Regulares Utilizadas
 
@@ -125,12 +117,12 @@ reportes/
 | `^\d{10}$` | Exactamente 10 digitos | Validar cedula |
 
 Explicacion de simbolos:
+
 - `^` = inicio del texto
 - `$` = fin del texto
 - `\d` = un digito (0-9)
 - `{10}` = exactamente 10 veces
 - `\.` = punto literal (el punto solo significa "cualquier caracter")
-
 
 ## Manejo de Errores
 
@@ -144,11 +136,11 @@ except CorreoInvalidoError as e:
 ```
 
 Flujo de errores:
+
 1. Funcion de validacion detecta dato invalido
 2. Lanza excepcion personalizada
 3. Codigo llamador captura con try-except
 4. Muestra mensaje amigable al usuario
-
 
 ## Uso de Libreria OS
 
@@ -160,7 +152,6 @@ Funciones utilizadas:
 | os.makedirs(ruta, exist_ok=True) | Crea carpetas recursivamente |
 
 El parametro `exist_ok=True` evita errores si la carpeta ya existe.
-
 
 ## Ejecucion
 
@@ -176,7 +167,6 @@ python main.py --help                            # Ver ayuda
 
 El archivo main.py usa argparse para gestionar los comandos.
 Cada comando llama a su archivo correspondiente en src/comandos/.
-
 
 ## Uso de Argparse
 
@@ -199,7 +189,6 @@ p_correo.add_argument("correo")
 args = parser.parse_args()
 ```
 
-
 ## Pruebas Manuales
 
 Desde terminal:
@@ -214,6 +203,7 @@ python main.py validar-cedula 123                      # Invalido
 Desde codigo Python:
 
 Validar correo:
+
 ```python
 from src.validaciones import validar_correo
 validar_correo("test@live.uleam.edu.ec")  # OK
@@ -221,6 +211,7 @@ validar_correo("test@gmail.com")          # Error
 ```
 
 Validar cedula:
+
 ```python
 from src.validaciones import validar_cedula
 validar_cedula("1312345678")  # OK
@@ -228,13 +219,13 @@ validar_cedula("123")         # Error
 ```
 
 Validar horas:
+
 ```python
 from src.validaciones import validar_horas
 validar_horas(20)   # OK
 validar_horas(-5)   # Error
 validar_horas(100)  # Error
 ```
-
 
 ## Extensibilidad
 
@@ -245,6 +236,7 @@ Para agregar nuevas validaciones:
 3. Usar en los modulos que lo requieran
 
 Ejemplo para telefono:
+
 ```python
 # src/excepciones/telefono_invalido.py
 class TelefonoInvalidoError(Exception):
@@ -265,6 +257,7 @@ Para agregar nuevos comandos:
 3. Agregar subparser en main()
 
 Ejemplo:
+
 ```python
 # src/comandos/listar.py
 def ejecutar():

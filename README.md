@@ -4,6 +4,50 @@ Sistema de Gestion Comunitaria
 
 **Tema:** Desarrollo de Aplicaciones Robustas y Escalables con Python
 
+## Requisitos
+
+- Python 3.10 o superior
+- [uv](https://docs.astral.sh/uv/) (gestor de paquetes)
+
+## Instalación
+
+1. **Instalar uv** (si no lo tienes)
+
+```bash
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# Linux/Mac
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+1. **Clonar el repositorio**
+
+```bash
+git clone https://github.com/StevSant/taller_vinculacion.git
+cd taller_vinculacion
+```
+
+1. **Instalar dependencias**
+
+```bash
+uv sync
+```
+
+## Ejecución
+
+Ejecutar el programa principal:
+
+```bash
+uv run python main.py demo
+```
+
+O directamente:
+
+```bash
+uv run manabi-programa demo
+```
+
 ## Que aprenderas
 
 | Fase | Tema | Contenido |
