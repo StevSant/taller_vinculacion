@@ -1,0 +1,15 @@
+[project]
+name = "manabi-programa"
+version = "0.1.0"
+description = "Sistema de Gestión Comunitaria - Programa de Vinculación ULEAM"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+authors = [
+    { name = "Estudiantes de Vinculación ULEAM" }
+]
+keywords = ["vinculacion", "uleam", "gestion-comunitaria", "manabi"]
+
+[project.scripts]
+manabi-programa = "main:main"
+
